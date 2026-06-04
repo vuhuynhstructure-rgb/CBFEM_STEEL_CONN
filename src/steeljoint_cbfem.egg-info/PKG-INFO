@@ -1,0 +1,27 @@
+Metadata-Version: 2.4
+Name: steeljoint-cbfem
+Version: 0.1.0
+Summary: Commercial steel connection analysis software using Component-Based Finite Element Method (CBFEM)
+Author: Developer
+License: MIT
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE.txt
+Requires-Dist: pydantic>=2.0
+Requires-Dist: numpy>=1.20
+Requires-Dist: scipy>=1.8
+Requires-Dist: shapely>=2.0
+Requires-Dist: PySide6>=6.4
+Requires-Dist: reportlab>=4.0
+Requires-Dist: weasyprint>=60.0
+Requires-Dist: jinja2>=3.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-qt>=4.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+Requires-Dist: ruff>=0.1; extra == "dev"
+Requires-Dist: mypy>=1.0; extra == "dev"
+Dynamic: license-file

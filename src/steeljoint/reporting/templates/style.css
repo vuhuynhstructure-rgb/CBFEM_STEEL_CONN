@@ -1,0 +1,4 @@
+/* Stylesheets for printing connection reports. Embedded directly in templates for reliability. */
+body {
+    background-color: #FAFAFA;
+}

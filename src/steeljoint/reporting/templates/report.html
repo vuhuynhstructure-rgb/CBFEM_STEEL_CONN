@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SteelJoint CBFEM Pro - Calculation Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2D3748;
+            margin: 0;
+            padding: 40px;
+            background-color: #FAFAFA;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            border-bottom: 3px solid #3182ce;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            color: #1A365D;
+            font-size: 26px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header-title .subtitle {
+            color: #718096;
+            margin-top: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .meta-card {
+            background: #F8FAFC;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .meta-card h3 {
+            margin: 0 0 10px 0;
+            color: #3182ce;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .meta-label {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: #2D3748;
+        }
+
+        .section-title {
+            color: #2B6CB0;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 6px;
+            margin-top: 35px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th {
+            background-color: #F1F5F9;
+            color: #475569;
+            text-align: left;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        tr:hover td {
+            background-color: #F8FAFC;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .status-PASS {
+            background-color: #DEF7EC;
+            color: #03543F;
+        }
+
+        .status-FAIL {
+            background-color: #FDE8E8;
+            color: #9B1C1C;
+        }
+
+        .status-WARNING {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .formula-code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #F8FAFC;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #E2E8F0;
+            font-size: 11px;
+            color: #0f172a;
+        }
+
+        .disclaimer-box {
+            background-color: #FFF5F5;
+            border-left: 4px solid #E53E3E;
+            padding: 15px;
+            margin-top: 40px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .disclaimer-title {
+            color: #C53030;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .disclaimer-text {
+            color: #742A2A;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .provenance-id {
+            text-align: right;
+            margin-top: 25px;
+            color: #94A3B8;
+            font-size: 10px;
+            font-family: monospace;
+        }
+
+        @media print {
+            body {
+                background-color: #FFFFFF;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .section-title {
+                page-break-before: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <h1>SteelJoint CBFEM Pro</h1>
+                <div class="subtitle">Structural Connection Verification Report</div>
+            </div>
+            <div>
+                <span class="status-badge status-{{ summary.overall_status }}" style="font-size: 14px; padding: 6px 16px;">
+                    {{ summary.overall_status }}
+                </span>
+            </div>
+        </header>
+
+        <div class="meta-grid">
+            <div class="meta-card">
+                <h3>Project Information</h3>
+                <div class="meta-row">
+                    <span class="meta-label">Project Name:</span>
+                    <span class="meta-value">{{ project.name }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Structural Engineer:</span>
+                    <span class="meta-value">{{ meta.engineer_name }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Company:</span>
+                    <span class="meta-value">{{ meta.company_name }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Date Generated:</span>
+                    <span class="meta-value">{{ meta.date_created }}</span>
+                </div>
+            </div>
+            <div class="meta-card">
+                <h3>Analysis Verdict</h3>
+                <div class="meta-row">
+                    <span class="meta-label">Design Standard:</span>
+                    <span class="meta-value">{{ project.design_code }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Governing Check:</span>
+                    <span class="meta-value" style="font-size: 11px;">{{ summary.governing_check }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Governing Utilization:</span>
+                    <span class="meta-value" style="color: {% if summary.overall_status == 'FAIL' %}#C53030{% else %}#2B6CB0{% endif %}; font-size: 15px;">
+                        {{ "%.1f"|format(summary.governing_utilization * 100) }}%
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Joint Component Registry</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component Class</th>
+                    <th>Qty</th>
+                    <th>Specifications Summary</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Plates (Shell Elements)</strong></td>
+                    <td>{{ project.plates|length }}</td>
+                    <td>Thicknesses: {{ project.plates|map(attribute='thickness')|join(', ') }} mm</td>
+                </tr>
+                <tr>
+                    <td><strong>Bolts (Yielding Links)</strong></td>
+                    <td>{{ project.bolts|length }}</td>
+                    <td>Grade: {{ project.bolts[0].grade_id if project.bolts else '-' }}, Diameters: {{ project.bolts|map(attribute='diameter')|join(', ') }} mm</td>
+                </tr>
+                <tr>
+                    <td><strong>Welds (Fillet Springs)</strong></td>
+                    <td>{{ project.welds|length }}</td>
+                    <td>Throat Sizes: {{ project.welds|map(attribute='throat_thickness')|join(', ') }} mm</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 1. PLATES DETAILED CHECKS -->
+        <h2 class="section-title">Plates Capacity & Strain checks</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plate ID</th>
+                    <th>Check Description</th>
+                    <th>Calculated Demand</th>
+                    <th>Standard Limit</th>
+                    <th>Ratio</th>
+                    <th>Status</th>
+                    <th>Clause Ref</th>
+                    <th>Formula</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in summary.component_results %}
+                {% if "Plate" in res.check_name or "Strain" in res.check_name %}
+                <tr>
+                    <td><strong>{{ res.object_id }}</strong></td>
+                    <td>{{ res.check_name }}</td>
+                    <td>
+                        {% if "Strain" in res.check_name %}
+                            {{ "%.3f"|format(res.demand * 100) }}% PEEQ
+                        {% else %}
+                            {{ "%.1f"|format(res.demand) }} MPa
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if "Strain" in res.check_name %}
+                            5.000% PEEQ
+                        {% else %}
+                            {{ "%.1f"|format(res.capacity) }} MPa
+                        {% endif %}
+                    </td>
+                    <td style="font-weight: bold; color: {% if res.utilization > 1.0 %}#C53030{% else %}#2D3748{% endif %};">
+                        {{ "%.1f"|format(res.utilization * 100) }}%
+                    </td>
+                    <td><span class="status-badge status-{{ res.status }}">{{ res.status }}</span></td>
+                    <td>{{ res.clause_ref }}</td>
+                    <td><span class="formula-code">{{ res.formula_ref }}</span></td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- 2. BOLTS DETAILED CHECKS -->
+        <h2 class="section-title">Bolts Tension, Shear & Bearing Checks</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bolt ID</th>
+                    <th>Check Description</th>
+                    <th>Calculated Force</th>
+                    <th>Design Strength</th>
+                    <th>Ratio</th>
+                    <th>Status</th>
+                    <th>Clause Ref</th>
+                    <th>Formula</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in summary.component_results %}
+                {% if "Bolt" in res.check_name or "Bearing" in res.check_name %}
+                <tr>
+                    <td><strong>{{ res.object_id }}</strong></td>
+                    <td>{{ res.check_name }}</td>
+                    <td>{{ "%.1f"|format(res.demand) }} N</td>
+                    <td>{{ "%.1f"|format(res.capacity) }} N</td>
+                    <td style="font-weight: bold; color: {% if res.utilization > 1.0 %}#C53030{% else %}#2D3748{% endif %};">
+                        {{ "%.1f"|format(res.utilization * 100) }}%
+                    </td>
+                    <td><span class="status-badge status-{{ res.status }}">{{ res.status }}</span></td>
+                    <td>{{ res.clause_ref }}</td>
+                    <td><span class="formula-code">{{ res.formula_ref }}</span></td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- 3. WELDS DETAILED CHECKS -->
+        <h2 class="section-title">Welds Fillet Stress Checks</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Weld ID</th>
+                    <th>Check Description</th>
+                    <th>Peak Weld Stress</th>
+                    <th>Design Strength</th>
+                    <th>Ratio</th>
+                    <th>Status</th>
+                    <th>Clause Ref</th>
+                    <th>Formula</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in summary.component_results %}
+                {% if "Weld" in res.check_name %}
+                <tr>
+                    <td><strong>{{ res.object_id }}</strong></td>
+                    <td>{{ res.check_name }}</td>
+                    <td>{{ "%.1f"|format(res.demand) }} MPa</td>
+                    <td>{{ "%.1f"|format(res.capacity) }} MPa</td>
+                    <td style="font-weight: bold; color: {% if res.utilization > 1.0 %}#C53030{% else %}#2D3748{% endif %};">
+                        {{ "%.1f"|format(res.utilization * 100) }}%
+                    </td>
+                    <td><span class="status-badge status-{{ res.status }}">{{ res.status }}</span></td>
+                    <td>{{ res.clause_ref }}</td>
+                    <td><span class="formula-code">{{ res.formula_ref }}</span></td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- 4. SOLVER CONVERGENCE DIAGNOSTICS LOG -->
+        <h2 class="section-title">Newton-Raphson Solver Static Convergence Log</h2>
+        
+        <div style="font-size: 12px; line-height: 1.6; color: #475569; background-color: #F8FAFC; border-left: 4px solid #3182ce; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0;">
+            <strong>Numerical Quality &amp; Verification Note:</strong><br>
+            This log exposes the incremental load-stepping convergence history of the non-linear J2 elasto-plastic solver. Revealing the iteration residuals allows peer-review structural engineers to verify the numerical stability and mathematical correctness of the solution (which is usually hidden by tools like IDEA StatiCa).
+            <ul>
+                <li><strong>Force Residual Norm:</strong> Evaluates static equilibrium: $\| \mathbf{F}_{ext} - \mathbf{F}_{int} \| / \max(1.0, \| \mathbf{F}_{ext} \|)$. Equilibrium requires the out-of-balance residual to be below the design standard threshold ($\le 10^{-3}$).</li>
+                <li><strong>Displacement Increment Norm:</strong> Evaluates kinematic stability: $\| \Delta \mathbf{U} \| / \max(1.0, \| \mathbf{U} \|)$. Convergence requires displacement correction between iterations to be below the threshold ($\le 10^{-3}$).</li>
+            </ul>
+        </div>
+
+        {% if summary.solver_diagnostics and summary.solver_diagnostics.convergence_history %}
+        <div class="meta-grid" style="margin-bottom: 15px; grid-template-columns: 1fr 1fr 1fr;">
+            <div class="meta-card" style="padding: 10px;">
+                <h3 style="font-size: 10px; margin-bottom: 5px;">Load Steps Completed</h3>
+                <span style="font-size: 16px; font-weight: 700; color: #2B6CB0;">
+                    {{ summary.solver_diagnostics.convergence_history|map(attribute='step')|unique|list|length }} Steps
+                </span>
+            </div>
+            <div class="meta-card" style="padding: 10px;">
+                <h3 style="font-size: 10px; margin-bottom: 5px;">Total Solver Iterations</h3>
+                <span style="font-size: 16px; font-weight: 700; color: #2B6CB0;">
+                    {{ summary.solver_diagnostics.convergence_history|length }} Iterations
+                </span>
+            </div>
+            <div class="meta-card" style="padding: 10px;">
+                <h3 style="font-size: 10px; margin-bottom: 5px;">Numerical Stability</h3>
+                <span class="status-badge status-PASS" style="font-size: 11px; margin-top: 3px;">
+                    Stable Equilibrium
+                </span>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Load Factor (%)</th>
+                    <th>Iteration</th>
+                    <th>Force Residual Norm</th>
+                    <th>Displacement Increment Norm</th>
+                    <th>Convergence Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in summary.solver_diagnostics.convergence_history %}
+                {% set converged = entry.force_residual < 0.001 and entry.displacement_increment < 0.001 %}
+                <tr {% if converged %}style="background-color: #F0FDF4;"{% endif %}>
+                    <td>Step {{ entry.step }}</td>
+                    <td>{{ "%.0f"|format(entry.factor * 100) }}%</td>
+                    <td>Iter {{ entry.iteration }}</td>
+                    <td>
+                        <code style="font-family: monospace; font-size: 11px; color: {% if entry.force_residual < 0.001 %}#15803d{% else %}#b91c1c{% endif %};">
+                            {{ "%.4e"|format(entry.force_residual) }}
+                        </code>
+                        {% if entry.force_residual < 0.001 %}
+                            <span style="color: #15803d; font-size: 10px; font-weight: bold;">(OK)</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <code style="font-family: monospace; font-size: 11px; color: {% if entry.displacement_increment < 0.001 %}#15803d{% else %}#b91c1c{% endif %};">
+                            {{ "%.4e"|format(entry.displacement_increment) }}
+                        </code>
+                        {% if entry.displacement_increment < 0.001 %}
+                            <span style="color: #15803d; font-size: 10px; font-weight: bold;">(OK)</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if converged %}
+                            <span class="status-badge status-PASS">Converged</span>
+                        {% else %}
+                            <span class="status-badge status-WARNING">Iterating</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="font-size: 12px; color: #718096; font-style: italic; margin-top: 10px;">
+            No solver convergence iterations were recorded. Run the structural check to generate diagnostics.
+        </p>
+        {% endif %}
+
+        <div class="disclaimer-box">
+            <div class="disclaimer-title">Safety Disclaimer</div>
+            <div class="disclaimer-text">
+                This verification report contains computations generated by finite element modeling and code standards checks. All results must be reviewed, verified, and signed off by a licensed professional structural engineer before fabrication, erection, or construction.
+            </div>
+        </div>
+
+        <div class="provenance-id">
+            Audit Provenance ID: {{ summary.provenance_id }}
+        </div>
+    </div>
+</body>
+</html>

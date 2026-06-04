@@ -1,0 +1,2 @@
+[console_scripts]
+steeljoint = steeljoint.cli.run_analysis:main

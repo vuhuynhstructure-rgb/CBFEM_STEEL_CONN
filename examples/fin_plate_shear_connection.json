@@ -1,0 +1,160 @@
+{
+    "schema_version": "1.0.0",
+    "software_version": "0.1.0",
+    "created_at": "2026-06-03T15:37:22+07:00",
+    "project_data": {
+        "id": "fin_plate_shear",
+        "name": "Fin Plate Bolted Shear Connection (Testing Example)",
+        "materials": [
+            {
+                "id": "S235",
+                "name": "Steel S235 JR",
+                "fy": 235.0,
+                "fu": 360.0,
+                "E": 210000.0,
+                "nu": 0.3
+            }
+        ],
+        "bolt_grades": [
+            {
+                "id": "8.8",
+                "name": "Bolt Grade 8.8",
+                "fyb": 640.0,
+                "fub": 800.0
+            }
+        ],
+        "cross_sections": [
+            {
+                "id": "IPE200",
+                "name": "IPE 200",
+                "type": "I",
+                "parameters": {
+                    "h": 200.0,
+                    "b": 100.0,
+                    "tf": 8.5,
+                    "tw": 5.6
+                }
+            }
+        ],
+        "plates": [
+            {
+                "id": "PL_support",
+                "thickness": 12.0,
+                "material_id": "S235",
+                "vertices_2d": [
+                    {"x": 0.0, "y": 0.0},
+                    {"x": 80.0, "y": 0.0},
+                    {"x": 80.0, "y": 120.0},
+                    {"x": 0.0, "y": 120.0}
+                ],
+                "lcs": {
+                    "origin": {"x": 0.0, "y": 0.0, "z": 0.0},
+                    "axis_x": {"x": 0.0, "y": 1.0, "z": 0.0},
+                    "axis_y": {"x": 0.0, "y": 0.0, "z": 1.0},
+                    "axis_z": {"x": 1.0, "y": 0.0, "z": 0.0}
+                }
+            },
+            {
+                "id": "PL_loaded",
+                "thickness": 10.0,
+                "material_id": "S235",
+                "vertices_2d": [
+                    {"x": 0.0, "y": 0.0},
+                    {"x": 80.0, "y": 0.0},
+                    {"x": 80.0, "y": 120.0},
+                    {"x": 0.0, "y": 120.0}
+                ],
+                "lcs": {
+                    "origin": {"x": 10.0, "y": 0.0, "z": 0.0},
+                    "axis_x": {"x": 0.0, "y": 1.0, "z": 0.0},
+                    "axis_y": {"x": 0.0, "y": 0.0, "z": 1.0},
+                    "axis_z": {"x": 1.0, "y": 0.0, "z": 0.0}
+                }
+            }
+        ],
+        "bolts": [
+            {
+                "id": "B1",
+                "diameter": 16.0,
+                "grade_id": "8.8",
+                "hole_type": "Standard",
+                "pretension_flag": false,
+                "position": {"x": 5.0, "y": 40.0, "z": 30.0},
+                "connected_plates": ["PL_support", "PL_loaded"]
+            },
+            {
+                "id": "B2",
+                "diameter": 16.0,
+                "grade_id": "8.8",
+                "hole_type": "Standard",
+                "pretension_flag": false,
+                "position": {"x": 5.0, "y": 40.0, "z": 90.0},
+                "connected_plates": ["PL_support", "PL_loaded"]
+            }
+        ],
+        "welds": [
+            {
+                "id": "W1",
+                "start": {"x": 0.0, "y": 0.0, "z": 0.0},
+                "end": {"x": 0.0, "y": 0.0, "z": 120.0},
+                "throat_thickness": 6.0,
+                "connected_plates": ["PL_support", "PL_loaded"]
+            }
+        ],
+        "members": [
+            {
+                "id": "M_support",
+                "name": "Restrained Support Column",
+                "cross_section_id": "IPE200",
+                "material_id": "S235",
+                "lcs": {
+                    "origin": {"x": 0.0, "y": 0.0, "z": 0.0},
+                    "axis_x": {"x": 1.0, "y": 0.0, "z": 0.0},
+                    "axis_y": {"x": 0.0, "y": 1.0, "z": 0.0},
+                    "axis_z": {"x": 0.0, "y": 0.0, "z": 1.0}
+                },
+                "is_bearing": true
+            },
+            {
+                "id": "M_loaded",
+                "name": "Loaded Beam Shear splice",
+                "cross_section_id": "IPE200",
+                "material_id": "S235",
+                "lcs": {
+                    "origin": {"x": 10.0, "y": 0.0, "z": 0.0},
+                    "axis_x": {"x": 1.0, "y": 0.0, "z": 0.0},
+                    "axis_y": {"x": 0.0, "y": 1.0, "z": 0.0},
+                    "axis_z": {"x": 0.0, "y": 0.0, "z": 1.0}
+                },
+                "is_bearing": false
+            }
+        ],
+        "load_cases": [
+            {
+                "id": "LC1",
+                "name": "ULS Shear Force",
+                "member_loads": [
+                    {
+                        "member_id": "M_loaded",
+                        "N": 0.0,
+                        "Vy": 0.0,
+                        "Vz": -20000.0,
+                        "Mx": 0.0,
+                        "My": 0.0,
+                        "Mz": 0.0
+                    }
+                ]
+            }
+        ],
+        "load_combinations": [
+            {
+                "id": "CO1",
+                "name": "1.35*LC1",
+                "factors": {
+                    "LC1": 1.35
+                }
+            }
+        ],
+        "design_code": "EN1993-1-8"
+    }
+}
